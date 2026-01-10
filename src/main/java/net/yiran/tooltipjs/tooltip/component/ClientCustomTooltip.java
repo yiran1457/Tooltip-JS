@@ -9,7 +9,7 @@ import net.yiran.tooltipjs.tooltip.component.function.IRenderText;
 import net.yiran.tooltipjs.tooltip.component.function.ITooltipRender;
 import org.joml.Matrix4f;
 
-public class ClientCustomTooltip implements ClientTooltipComponent {
+public class ClientCustomTooltip implements IAllComponent {
     public IRenderImage renderImage;
     public IRenderText renderText;
     public ITooltipRender tooltipRender;
@@ -18,12 +18,9 @@ public class ClientCustomTooltip implements ClientTooltipComponent {
     Matrix4f matrix;
     MultiBufferSource.BufferSource bufferSource;
 
-    public ClientCustomTooltip(CustomTooltip tooltip) {
-        this.renderImage = tooltip.renderImage;
-        this.renderText = tooltip.renderText;
-        this.tooltipRender = tooltip.tooltipRender;
-        this.height = tooltip.height;
-        this.width = tooltip.width;
+    public ClientCustomTooltip(int width, int height) {
+        this.height = height;
+        this.width = width;
     }
 
     @Override

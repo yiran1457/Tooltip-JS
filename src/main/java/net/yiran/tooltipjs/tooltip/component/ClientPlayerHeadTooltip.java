@@ -11,15 +11,17 @@ import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.resources.ResourceLocation;
 import org.joml.Matrix4f;
 
-public class ClientPlayerHeadTooltip implements ClientTooltipComponent {
+import java.util.UUID;
+
+public class ClientPlayerHeadTooltip implements IAllComponent{
 
     public GameProfile profile;
     public int size;
-    public ClientPlayerHeadTooltip(PlayHeadTooltip tooltip) {
-        this.profile = tooltip.profile;
-        this.size = tooltip.size;
+    public static UUID DEF_UUID = UUID.nameUUIDFromBytes(new byte[]{0x01, 0x02, 0x03});
+    public ClientPlayerHeadTooltip(UUID uuid, String name, int size) {
+        profile = new GameProfile(uuid, name);
+        this.size = size;
     }
-
     @Override
     public int getHeight() {
         return size;

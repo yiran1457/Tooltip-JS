@@ -9,12 +9,12 @@ import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.NotNull;
 import org.joml.Matrix4f;
 
-public class ClientItemTooltip implements ClientTooltipComponent {
+public class ClientItemTooltip implements IAllComponent {
     public ItemStack stack;
     public int size;
-    public ClientItemTooltip(ItemTooltip itemTooltip) {
-        this.stack = itemTooltip.stack;
-        this.size = itemTooltip.size;
+    public ClientItemTooltip(ItemStack stack,int size) {
+        this.stack = stack;
+        this.size = size;
     }
     @Override
     public int getHeight() {
@@ -28,6 +28,7 @@ public class ClientItemTooltip implements ClientTooltipComponent {
 
     @Override
     public void renderImage(@NotNull Font font, int x, int y, @NotNull GuiGraphics guiGraphics) {
+        if(stack.isEmpty())return;
         if(size == 16){
             guiGraphics.renderItem(stack, x, y);
         }else {

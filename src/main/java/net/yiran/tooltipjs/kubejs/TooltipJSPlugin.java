@@ -13,7 +13,7 @@ public class TooltipJSPlugin extends KubeJSPlugin {
 
     @Override
     public void registerBindings(BindingsEvent event) {
-        event.add("TooltipUtil", TooltipUtil.INSTANCE);
-        event.add("KeyMappingUtil", KeyMappingUtil.INSTANCE);
+        event.add("tjs$TooltipUtil", TooltipUtil.INSTANCE);
+        event.add("tjs$KeyMappingUtil", KeyMappingUtil.INSTANCE);
     }
 }

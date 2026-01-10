@@ -11,28 +11,36 @@ import java.util.List;
 
 public class ItemTooltipEventJS extends ClientEventJS implements ScreenEvent {
     public ItemTooltipEvent event;
+
     public ItemTooltipEventJS(ItemTooltipEvent event) {
         this.event = event;
     }
+
     public ItemTooltipEvent getEvent() {
         return event;
     }
-    public ItemStack getStack(){
+
+    public ItemStack getStack() {
         return event.getItemStack();
     }
-    public List<Component> getToolTips(){
+
+    public List<Component> getToolTips() {
         return event.getToolTip();
     }
-    public TooltipFlag getTooltipFlag(){
+
+    public TooltipFlag getTooltipFlag() {
         return event.getFlags();
     }
-    public boolean isAdvanced(){
+
+    public boolean isAdvanced() {
         return getTooltipFlag().isAdvanced();
     }
-    public int getTooltipSize(){
+
+    public int getTooltipSize() {
         return getToolTips().size();
     }
-    public void removeTooltip(int index){
+
+    public void removeTooltip(int index) {
         getToolTips().remove(index);
     }
 }

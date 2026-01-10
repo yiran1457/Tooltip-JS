@@ -13,24 +13,26 @@ import org.slf4j.Logger;
 
 import java.util.function.Function;
 
+@SuppressWarnings("removal")
 @Mod(TooltipJS.MODID)
 public class TooltipJS {
     public static final String MODID = "tooltipjs";
     private static final Logger LOGGER = LogUtils.getLogger();
+
     public TooltipJS() {
         IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
 
         modEventBus.addListener(this::onRegisterClientTooltip);
         MinecraftForge.EVENT_BUS.register(EventHandler.class);
     }
+
     public void onRegisterClientTooltip(RegisterClientTooltipComponentFactoriesEvent event) {
-        event.register(ItemTooltip.class, ClientItemTooltip::new);
-        event.register(MultiTooltip.class, ClientMultiTooltip::new);
-        event.register(TextureTooltip.class, ClientTextureTooltip::new);
-        event.register(PlayHeadTooltip.class, ClientPlayerHeadTooltip::new);
-        event.register(TextTooltip.class,textTooltip -> new ClientTextTooltip(textTooltip.component.getVisualOrderText()));
-        event.register(CustomTooltip.class,ClientCustomTooltip::new);
-        event.register(AfvasdvseTooltip.class, Function.identity());
+        event.register(ClientItemTooltip.class, Function.identity());
+        event.register(ClientMultiTooltip.class, Function.identity());
+        event.register(ClientTextureTooltip.class, Function.identity());
+        event.register(ClientPlayerHeadTooltip.class, Function.identity());
+        event.register(TextTooltip.class, textTooltip -> new ClientTextTooltip(textTooltip.component.getVisualOrderText()));
+        event.register(ClientCustomTooltip.class, Function.identity());
     }
 
 }

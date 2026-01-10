@@ -12,15 +12,15 @@ import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.resources.ResourceLocation;
 import org.joml.Matrix4f;
 
-public class ClientTextureTooltip implements ClientTooltipComponent {
+public class ClientTextureTooltip implements IAllComponent{
     public int x, y, width, height;
     public ResourceLocation texture;
-    public ClientTextureTooltip(TextureTooltip tooltip) {
-        this.x = tooltip.x;
-        this.y = tooltip.y;
-        this.width = tooltip.width;
-        this.height = tooltip.height;
-        this.texture = tooltip.texture;
+    public ClientTextureTooltip(ResourceLocation texture, int x, int y, int width, int height) {
+        this.texture = texture;
+        this.x = x;
+        this.y = y;
+        this.width = width;
+        this.height = height;
     }
     @Override
     public int getHeight() {

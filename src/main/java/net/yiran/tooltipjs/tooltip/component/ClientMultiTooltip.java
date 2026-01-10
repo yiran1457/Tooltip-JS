@@ -4,16 +4,17 @@ import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
 import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.world.inventory.tooltip.TooltipComponent;
 import org.joml.Matrix4f;
 
 import java.util.Arrays;
 
-public class ClientMultiTooltip implements ClientTooltipComponent{
+public class ClientMultiTooltip implements IAllComponent{
     public ClientTooltipComponent[] components;
     public int height;
-    public ClientMultiTooltip(MultiTooltip tooltip) {
-        this.components = Arrays.stream(tooltip.components).map(ClientTooltipComponent::create).toArray(ClientTooltipComponent[]::new);
-        this.height = tooltip.height;
+    public ClientMultiTooltip(int height, TooltipComponent... components) {
+        this.components = Arrays.stream(components).map(ClientTooltipComponent::create).toArray(ClientTooltipComponent[]::new);;
+        this.height = height;
     }
 
     @Override

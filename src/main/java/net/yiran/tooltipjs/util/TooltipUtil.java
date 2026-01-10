@@ -21,7 +21,7 @@ public class TooltipUtil {
     }
 
     public TooltipComponent itemTooltip(ItemStack itemStack, int size) {
-        return new ItemTooltip(itemStack, size);
+        return new ClientItemTooltip(itemStack, size);
     }
 
     public TooltipComponent multi(TooltipComponent... components) {
@@ -29,7 +29,7 @@ public class TooltipUtil {
     }
 
     public TooltipComponent multi(Integer height, TooltipComponent... components) {
-        return new MultiTooltip(height, components);
+        return new ClientMultiTooltip(height, components);
     }
 
     public TooltipComponent texture(ResourceLocation texture) {
@@ -41,38 +41,33 @@ public class TooltipUtil {
     }
 
     public TooltipComponent texture(ResourceLocation texture, int x, int y, int width, int height) {
-        return new TextureTooltip(texture, x, y, width, height);
+        return new ClientTextureTooltip(texture, x, y, width, height);
     }
 
     public TooltipComponent playerHead(String playerName, int size) {
-        return playerHead(playerName, PlayHeadTooltip.DEF_UUID, size);
+        return playerHead(playerName, ClientPlayerHeadTooltip.DEF_UUID, size);
     }
 
     public TooltipComponent playerHead(String playerName) {
-        return playerHead(playerName, PlayHeadTooltip.DEF_UUID, 10);
+        return playerHead(playerName, ClientPlayerHeadTooltip.DEF_UUID, 10);
     }
 
     public TooltipComponent playerHead(String playerName, UUID uuid, int size) {
-        return new PlayHeadTooltip(uuid, playerName, size);
+        return new ClientPlayerHeadTooltip(uuid, playerName, size);
     }
 
     public TooltipComponent string(Component component) {
         return new TextTooltip(component);
     }
 
+    public TooltipComponent translate(String key, Object... args) {
+        return new TextTooltip(Component.translatable(key, args));
+    }
+
     public TooltipComponent custom(int w, int h, ITooltipRender render) {
-        var tooltip = new CustomTooltip(w, h);
+        var tooltip = new ClientCustomTooltip(w, h);
         tooltip.tooltipRender = render;
         return tooltip;
-    }
-    public TooltipComponent aaaaa(ItemStack itemStack) {
-        return new AfvasdvseTooltip(itemStack);
-    }
-    public TagKey<Item> bbbbb(TagKey<Item> tag) {
-        return tag;
-    }
-    public TagKey<Block> ccccc(TagKey<Block> tag) {
-        return tag;
     }
 
 }
