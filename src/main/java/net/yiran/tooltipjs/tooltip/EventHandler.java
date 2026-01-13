@@ -12,7 +12,8 @@ import net.yiran.tooltipjs.kubejs.event.RenderTooltipEventJS;
 public class EventHandler {
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void onTooltip(ItemTooltipEvent event) {
-        TooltipJSEvents.Tooltip.post(new ItemTooltipEventJS(event), event.getItemStack().getItem());
+        ItemTooltipEventJS itemTooltipEventJS = new ItemTooltipEventJS(event);
+        TooltipJSEvents.Tooltip.post(itemTooltipEventJS, event.getItemStack().getItem());
     }
 
     @SubscribeEvent(priority = EventPriority.LOWEST)

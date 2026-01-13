@@ -1,24 +1,21 @@
 package net.yiran.tooltipjs.kubejs.event;
 
 import dev.latvian.mods.kubejs.client.ClientEventJS;
-import dev.latvian.mods.kubejs.typings.Info;
-import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.item.TooltipFlag;
-import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraftforge.event.entity.player.ItemTooltipEvent;
 
-import java.util.ArrayList;
 import java.util.List;
 
 public class ItemTooltipEventJS extends ClientEventJS implements ScreenEvent {
     public ItemTooltipEvent event;
+    public TooltipWrapper tooltipWrapper;
 
     public ItemTooltipEventJS(ItemTooltipEvent event) {
         this.event = event;
+        tooltipWrapper = new TooltipWrapper(event.getToolTip());
     }
 
     public ItemTooltipEvent getEvent() {
@@ -31,6 +28,10 @@ public class ItemTooltipEventJS extends ClientEventJS implements ScreenEvent {
 
     public List<Component> getToolTips() {
         return event.getToolTip();
+    }
+
+    public TooltipWrapper getTooltipWrapper() {
+        return tooltipWrapper;
     }
 
     public TooltipFlag getTooltipFlag() {
@@ -49,9 +50,46 @@ public class ItemTooltipEventJS extends ClientEventJS implements ScreenEvent {
         getToolTips().remove(index);
     }
 
-    public void addAdvanced(Item item, dev.latvian.mods.kubejs.item.ItemTooltipEventJS.StaticTooltipHandler handler) {
+    public void addAdvanced(Item item, StaticTooltipHandler handler) {
         if (event.getItemStack().getItem() == item) {
-            handler.tooltip(getStack(), isAdvanced(), getToolTips());
+            handler.tooltip(getStack(), isAdvanced(), getTooltipWrapper());
+        }
+    }
+
+    public void add(Item item, Component text) {
+        if (event.getItemStack().getItem() == item) {
+            getToolTips().add(text);
+        }
+    }
+
+    @FunctionalInterface
+    public interface StaticTooltipHandler {
+        void tooltip(ItemStack var1, boolean var2, TooltipWrapper var3);
+    }
+
+    public record TooltipWrapper(List<Component> tooltips) {
+        public void set(int index, Component text) {
+            tooltips.set(index, text);
+        }
+
+        public void add(Component text) {
+            tooltips.add(text);
+        }
+
+        public void add(int index, Component text) {
+            tooltips.add(index, text);
+        }
+
+        public void addAll(List<Component> texts) {
+            tooltips.addAll(texts);
+        }
+
+        public void addAll(int index, List<Component> texts) {
+            tooltips.addAll(index, texts);
+        }
+
+        public void remove(int index) {
+            tooltips.remove(index);
         }
     }
 }
